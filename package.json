@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/suhaibshaikh03/Nodejs-backend-practice#readme",
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "nodemon": "^3.1.11"
   }
 }
