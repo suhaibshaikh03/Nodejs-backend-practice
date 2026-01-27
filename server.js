@@ -3,6 +3,7 @@ const express = require('express')
 const app = express()
 
 const port = 5000
+//for req.body
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 
@@ -37,6 +38,9 @@ app.post('/products',(req,res)=>{
 })
 app.post('/create/products', (req, res) =>{
     console.log("Creating a new product...", req.body)
+    if(!req.body){
+        res.status(400).json({error:"Body is required"})
+    }
     res.json({message : "Product created successfully", product:req.body})
 })
 
