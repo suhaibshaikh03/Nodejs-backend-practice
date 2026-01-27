@@ -3,6 +3,8 @@ const express = require('express')
 const app = express()
 
 const port = 5000
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
 
 app.get("/",(req,res)=>{
     res.send("Hello World")
@@ -32,6 +34,10 @@ app.get('/products',(req,res)=>{
 
 app.post('/products',(req,res)=>{
     res.send('Got a POST request')
+})
+app.post('/create/products', (req, res) =>{
+    console.log("Creating a new product...", req.body)
+    res.json({message : "Product created successfully", product:req.body})
 })
 
 app.get('/getProduct/:id',(req, res)=>{
